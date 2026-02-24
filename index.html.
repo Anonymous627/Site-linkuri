@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Click & Câștigă</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #00fff0, #00aaff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p {
+    font-size: 1.2em;
+    color: #c0c0c0;
+    margin-bottom: 40px;
+  }
+
+  .link-btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 18px 40px;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ff6ec4, #7873f5);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .link-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    transform: skewX(-20deg);
+    transition: all 0.5s ease;
+  }
+
+  .link-btn:hover::after {
+    left: 200%;
+  }
+
+  .link-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  }
+
+  #counter {
+    margin-top: 30px;
+    font-size: 1.2em;
+    color: #ffeb3b;
+  }
+
+  footer {
+    margin-top: 50px;
+    font-size: 0.9em;
+    color: #aaa;
+  }
+</style>
+</head>
+<body>
+
+<h1>Click & Câștigă</h1>
+<p>Apasă un link pentru o surpriză!</p>
+
+<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="link-btn" onclick="addClick(1)">Brawl Stars</a>
+<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="link-btn" onclick="addClick(2)">Roblox </a>
+<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="link-btn" onclick="addClick(3)">Free Fire</a>
+
+<div id="counter">Click-uri totale: 0</div>
+
+<footer>Site modern • Monetizare • Reclame</footer>
+
+<script>
+  let totalClicks = 0;
+  function addClick(linkNum){
+    totalClicks++;
+    document.getElementById('counter').textContent = 'Click-uri totale: ' + totalClicks;
+  }
+</script>
+
+</body>
+</html>
